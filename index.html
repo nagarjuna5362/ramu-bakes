@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crusant Cookies</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #fdf6ed;
+    --warm-brown: #5c3d1e;
+    --caramel: #c8874a;
+    --dark: #1a0f05;
+    --light-brown: #a0522d;
+    --sale-red: #c0392b;
+    --text-muted: #7a6248;
+    --border: #e8d5b7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--warm-brown);
+    color: #fff;
+    text-align: center;
+    font-size: 13px;
+    padding: 8px 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(92,61,30,0.07);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    gap: 16px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--warm-brown);
+    line-height: 1.1;
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--caramel);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  nav { display: flex; gap: 28px; }
+  nav a {
+    text-decoration: none;
+    color: var(--warm-brown);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--caramel); }
+
+  .header-actions { display: flex; align-items: center; gap: 16px; }
+
+  .btn-outline {
+    border: 1.5px solid var(--warm-brown);
+    color: var(--warm-brown);
+    background: transparent;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-outline:hover { background: var(--warm-brown); color: #fff; }
+
+  .cart-btn {
+    position: relative;
+    background: var(--warm-brown);
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+  }
+  .cart-btn:hover { background: var(--caramel); }
+
+  .social-icons { display: flex; gap: 10px; }
+  .social-icons a {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--warm-brown);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .social-icons a:hover { background: var(--caramel); }
+
+  /* ── HERO SLIDER ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    height: 90vh;
+    min-height: 520px;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slide.active { opacity: 1; }
+
+  .slide img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(92,61,30,0.55) 0%, rgba(26,15,5,0.2) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+  }
+
+  .slide-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: rgba(200,135,74,0.85);
+    padding: 5px 16px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+
+  .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .slide-tagline {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  .btn-hero {
+    background: var(--caramel);
+    color: #fff;
+    padding: 14px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-hero:hover { background: #fff; color: var(--warm-brown); transform: translateY(-2px); }
+
+  .slide-dots {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+  }
+  .dot.active { background: #fff; }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    color: var(--warm-brown);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 40px;
+  }
+
+  /* ── PRODUCTS ── */
+  .products-section {
+    max-width: 1200px;
+    margin: 64px auto;
+    padding: 0 24px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 36px rgba(92,61,30,0.12);
+  }
+
+  .sale-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--sale-red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    z-index: 2;
+  }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+  .product-card:hover .product-img { transform: scale(1.04); }
+
+  .product-info {
+    padding: 16px;
+  }
+
+  .product-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .stars { color: #f4a017; font-size: 13px; margin-bottom: 8px; }
+
+  .pricing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .price-old {
+    font-size: 13px;
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+  .price-new {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--warm-brown);
+  }
+
+  .add-btn {
+    width: 100%;
+    background: var(--warm-brown);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .add-btn:hover { background: var(--caramel); }
+
+  /* ── FEATURED BANNER ── */
+  .featured-banner {
+    background: var(--warm-brown);
+    color: #fff;
+    padding: 80px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .featured-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('https://www.crusantcookies.com/cdn/shop/files/ChatGPTImageJul22_2025_07_49_19AM.png?v=1753150841') center/cover no-repeat;
+    opacity: 0.15;
+  }
+  .featured-banner .inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .featured-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 12px;
+  }
+  .featured-banner p { font-size: 16px; opacity: 0.85; margin-bottom: 28px; }
+  .btn-white {
+    background: #fff;
+    color: var(--warm-brown);
+    padding: 13px 36px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-white:hover { background: var(--caramel); color: #fff; }
+
+  /* ── FOUNDER ── */
+  .founder-section {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .founder-img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    aspect-ratio: 4/5;
+    box-shadow: 0 20px 60px rgba(92,61,30,0.2);
+  }
+
+  .founder-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--caramel);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .founder-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--warm-brown);
+    margin-bottom: 4px;
+  }
+
+  .founder-role {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-size: 15px;
+  }
+
+  .founder-section blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--warm-brown);
+    border-left: 3px solid var(--caramel);
+    padding-left: 20px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .founder-section p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  /* ── VALUES ── */
+  .values-section {
+    background: #fff;
+    padding: 80px 24px;
+  }
+  .values-section .inner { max-width: 1100px; margin: 0 auto; }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .value-card {
+    text-align: center;
+    padding: 32px 24px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.25s;
+  }
+  .value-card:hover { box-shadow: 0 8px 32px rgba(92,61,30,0.1); }
+
+  .value-icon { font-size: 36px; margin-bottom: 16px; }
+  .value-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--warm-brown); margin-bottom: 10px; }
+  .value-desc { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+  /* ── PHILOSOPHY ── */
+  .philosophy-section {
+    max-width: 1100px;
+    margin: 0 auto 80px;
+    padding: 0 24px;
+  }
+
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    margin-top: 48px;
+  }
+
+  .phil-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px 28px;
+    position: relative;
+  }
+  .phil-icon { font-size: 32px; margin-bottom: 16px; }
+  .phil-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--warm-brown); margin-bottom: 10px; }
+  .phil-desc { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+  /* ── SOCIAL CTA ── */
+  .social-cta {
+    background: linear-gradient(135deg, var(--warm-brown), #3d2010);
+    color: #fff;
+    text-align: center;
+    padding: 72px 24px;
+  }
+  .social-cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 4vw, 40px); margin-bottom: 12px; }
+  .social-cta p { opacity: 0.85; margin-bottom: 32px; font-size: 15px; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .social-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-social {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .btn-social:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
+  .btn-yt { background: #ff0000; color: #fff; }
+
+  /* ── FSSAI ── */
+  .fssai-section {
+    max-width: 700px;
+    margin: 0 auto 64px;
+    padding: 32px 24px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 64px;
+  }
+  .fssai-section h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--warm-brown); margin-bottom: 16px; }
+  .fssai-row { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; font-size: 14px; color: var(--text-muted); }
+  .fssai-row strong { color: var(--dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: #d4b896;
+    padding: 60px 24px 32px;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand img {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+  }
+
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .footer-brand-desc { font-size: 13px; line-height: 1.6; opacity: 0.75; margin-bottom: 16px; }
+
+  .footer-social { display: flex; gap: 10px; }
+  .footer-social a {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.2s;
+  }
+  .footer-social a:hover { background: var(--caramel); }
+
+  .footer-col h4 {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: #d4b896;
+    text-decoration: none;
+    font-size: 13px;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .footer-col ul li a:hover { opacity: 1; color: var(--caramel); }
+
+  .footer-contact p {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.6;
+  }
+
+  /* ── WHATSAPP ── */
+  .whatsapp-fab {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #25d366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    z-index: 999;
+    transition: transform 0.2s;
+  }
+  .whatsapp-fab:hover { transform: scale(1.1); }
+  .whatsapp-fab svg { width: 28px; height: 28px; fill: #fff; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px) {
+    .founder-section { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media(max-width: 600px) {
+    nav { display: none; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .hero { height: 70vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">🍪 Free shipping on orders above ₹999 | Made with Love. Baked for You ❤️</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <img src="https://cdn.shopify.com/s/files/1/0938/0098/8952/files/ChatGPT_Image_Dec_18_2025_10_41_11_PM.jpg?v=1769454896" alt="Crusant Cookies Logo">
+      <div>
+        <div class="logo-text">Crusant Cookies</div>
+        <div class="logo-sub">Baked with Love</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="https://www.delhivery.com/tracking" target="_blank">Track Your Order</a>
+    </nav>
+    <div class="header-actions">
+      <div class="social-icons">
+        <a href="https://www.facebook.com/profile.php?id=61578327512848" target="_blank" title="Facebook">f</a>
+        <a href="https://www.instagram.com/crusantcookies" target="_blank" title="Instagram">in</a>
+        <a href="https://www.youtube.com/@Ramubakes" target="_blank" title="YouTube">▶</a>
+      </div>
+      <a class="btn-outline" href="#">Log in</a>
+      <button class="cart-btn">🛒 Cart</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Slider -->
+<section class="hero">
+  <div class="slide active">
+    <img src="https://www.crusantcookies.com/cdn/shop/files/Sweet_Treats_and_Smiles_Galore.png?v=1752315437&width=1920" alt="Crusant Cookies Hero 1" onerror="this.src='https://www.crusantcookies.com/cdn/shop/files/Crusant_Cookies__A_Sweet_Duo_f776c867-3cbb-43db-9289-02dab52c499b.png?v=1767283646'">
+    <div class="slide-overlay">
+      <span class="slide-tag">Premium Artisan Cookies</span>
+      <h1 class="slide-title">Crusant Cookies</h1>
+      <p class="slide-tagline">Made with Love. Baked for You ❤️</p>
+      <a class="btn-hero" href="https://www.crusantcookies.com/collections/all" target="_blank">Shop Now</a>
+    </div>
+  </div>
+  <div class="slide">
+    <img src="https://www.crusantcookies.com/cdn/shop/files/Crusant_Cookies__A_Sweet_Duo_2.png?v=1769454696&width=1920" alt="Crusant Cookies Hero 2" onerror="this.src='https://www.crusantcookies.com/cdn/shop/files/Crusant_Cookies__A_Sweet_Duo_f776c867-3cbb-43db-9289-02dab52c499b.png?v=1767283646'">
+    <div class="slide-overlay">
+      <span class="slide-tag">Pure Joy in Every Bite</span>
+      <h1 class="slide-title">Crusant Cookies</h1>
+      <p class="slide-tagline">Premium ingredients. Uncompromising quality.</p>
+      <a class="btn-hero" href="https://www.crusantcookies.com/collections/all" target="_blank">Shop Now</a>
+    </div>
+  </div>
+  <div class="slide-dots">
+    <button class="dot active" onclick="goSlide(0)"></button>
+    <button class="dot" onclick="goSlide(1)"></button>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products-section">
+  <p class="section-sub" style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--caramel);font-weight:600;margin-bottom:4px;">OUR SELECTION</p>
+  <h2 class="section-title">Freshly Baked, Just for You</h2>
+  <p class="section-sub">Premium cookies and brownies made with the finest ingredients</p>
+
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- Featured Banner -->
+<div class="featured-banner">
+  <div class="inner">
+    <h2>Crusant Cookies</h2>
+    <p>Experience the finest homemade-style cookies crafted with premium ingredients and lots of love.</p>
+    <a class="btn-white" href="https://www.crusantcookies.com/collections/all" target="_blank">View All Products</a>
+  </div>
+</div>
+
+<!-- Founder -->
+<section class="founder-section">
+  <div>
+    <img class="founder-img" src="https://cdn.shopify.com/s/files/1/0938/0098/8952/files/photo_2026-05-10_15-58-07.jpg?v=1778408939" alt="Founder Ramu Enagandhula">
+  </div>
+  <div>
+    <p class="founder-tag">Meet the Founder</p>
+    <h2 class="founder-name">Ramu Enagandhula</h2>
+    <p class="founder-role">Founder, Crusant Cookies</p>
+    <blockquote>From Craving to Purpose</blockquote>
+    <p>A simple craving led to a deeper realization — food must be pure, honest, and made with care. This belief became the foundation of Crusant Cookies.</p>
+    <p>Every batch reflects tradition, hygiene, and uncompromising quality — delivering trust from our kitchen to your home.</p>
+    <p><strong>Our Mission:</strong> To craft premium cookies using the finest ingredients, blending tradition with modern hygiene standards. At Crusant Cookies, we believe every bite should feel indulgent, safe, and unforgettable.</p>
+  </div>
+</section>
+
+<!-- Philosophy -->
+<section class="philosophy-section">
+  <p class="section-sub" style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--caramel);font-weight:600;margin-bottom:4px;text-align:center;">OUR PHILOSOPHY</p>
+  <h2 class="section-title">The Spark of an Idea</h2>
+  <p class="section-sub">Crusant Cookies was born from a simple craving — cookies that taste homemade yet meet world-class quality standards.</p>
+  <div class="philosophy-grid">
+    <div class="phil-card">
+      <div class="phil-icon">🍪</div>
+      <h3 class="phil-title">Authentic Recipes</h3>
+      <p class="phil-desc">Carefully perfected recipes that bring warmth, nostalgia, and indulgence to every bite.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon">🛡️</div>
+      <h3 class="phil-title">Uncompromising Hygiene</h3>
+      <p class="phil-desc">Clean kitchens, premium ingredients, and strict quality checks baked into our process.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon">🌍</div>
+      <h3 class="phil-title">Made for Everyone</h3>
+      <p class="phil-desc">Cookies that fit every occasion — from everyday treats to special celebrations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="values-section">
+  <div class="inner">
+    <p class="section-sub" style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--caramel);font-weight:600;margin-bottom:4px;text-align:center;">WHAT WE STAND FOR</p>
+    <h2 class="section-title">Our Core Values</h2>
+    <p class="section-sub">These principles guide everything we do, from sourcing ingredients to serving our customers.</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🌱</div>
+        <h3 class="value-title">Sustainability</h3>
+        <p class="value-desc">We source ingredients responsibly and use eco-friendly packaging to minimize our environmental footprint.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">📊</div>
+        <h3 class="value-title">Quality</h3>
+        <p class="value-desc">We never compromise on quality, using only premium ingredients to create exceptional cookies.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">❤️</div>
+        <h3 class="value-title">Health</h3>
+        <p class="value-desc">We believe healthy snacking should be delicious, creating nutritious options without artificial additives.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">👥</div>
+        <h3 class="value-title">Community</h3>
+        <p class="value-desc">We support local farmers and give back to communities through various charitable initiatives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social CTA -->
+<section class="social-cta">
+  <h2>Join Our Movement</h2>
+  <p>We're more than a cookie brand — we're a community built on quality, trust, and happiness.</p>
+  <div class="social-btns">
+    <a class="btn-social btn-insta" href="https://www.instagram.com/crusantcookies" target="_blank">📸 Follow on Instagram</a>
+    <a class="btn-social btn-yt" href="https://www.youtube.com/@Ramubakes" target="_blank">▶ Subscribe on YouTube</a>
+  </div>
+</section>
+
+<!-- FSSAI -->
+<div style="max-width:1100px;margin:64px auto;padding:0 24px;">
+  <div class="fssai-section" style="margin:0 auto;">
+    <h3>FSSAI Registration Details</h3>
+    <div class="fssai-row">
+      <div><strong>Registration ID:</strong> 23625014000747</div>
+      <div><strong>Business Name:</strong> Crusant Cookies</div>
+      <div><strong>Address:</strong> Karimnagar</div>
+    </div>
+    <p style="margin-top:16px;font-size:13px;color:var(--text-muted);">This business is registered under the Food Safety and Standards Authority of India (FSSAI).</p>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://cdn.shopify.com/s/files/1/0938/0098/8952/files/ChatGPT_Image_Dec_18_2025_10_41_11_PM.jpg?v=1769454896" alt="Crusant Cookies">
+      <div class="footer-brand-name">Crusant Cookies</div>
+      <p class="footer-brand-desc">Freshly baked premium cookies crafted with love, using the finest ingredients for every bite.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/crusantcookies" target="_blank">📷</a>
+        <a href="https://www.youtube.com/@Ramubakes" target="_blank">▶️</a>
+        <a href="https://wa.me/918125624430" target="_blank">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="https://www.crusantcookies.com/collections/all" target="_blank">Shop Cookies</a></li>
+        <li><a href="#">My Account</a></li>
+        <li><a href="https://www.crusantcookies.com/pages/faqs" target="_blank">FAQs</a></li>
+        <li><a href="https://www.crusantcookies.com/pages/contact" target="_blank">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Policy</h4>
+      <ul>
+        <li><a href="https://www.crusantcookies.com/policies/privacy-policy" target="_blank">Privacy Policy</a></li>
+        <li><a href="https://www.crusantcookies.com/policies/refund-policy" target="_blank">Refund Policy</a></li>
+        <li><a href="https://www.crusantcookies.com/policies/shipping-policy" target="_blank">Shipping Policy</a></li>
+        <li><a href="https://www.crusantcookies.com/policies/terms-of-service" target="_blank">Terms of Service</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Get in Touch</h4>
+      <p>📍 India, 8-3-112 Karimnagar</p>
+      <p>📞 <a href="tel:+918125624430" style="color:inherit;">+91 81256 24430</a></p>
+      <p>✉️ <a href="mailto:crusantcookies.in@gmail.com" style="color:inherit;">crusantcookies.in@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Crusant Cookies. Developed &amp; Designed by Ramu Enagandula
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a class="whatsapp-fab" href="https://wa.me/918125624430?text=Hi!%20I%20have%20a%20question%20about%20your%20products." target="_blank">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Products data
+  const products = [
+    { name: "(A) Dry Fruits Cookies (5pcs) 250g", img: "https://www.crusantcookies.com/cdn/shop/files/Crunchy_Nutty_Delights_01dc54e7-46cd-4ee8-a3e1-cb98b004c605_600x.png?v=1757690105", old: "549", price: "299", url: "https://www.crusantcookies.com/products/dry-fruits-cookies-4pec" },
+    { name: "All Mix Cookies, 4 types of cookies (4pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/IMG-2492_600x.png?v=1767812820", old: "399", price: "249", url: "https://www.crusantcookies.com/products/all-mix-cookies-4-types-of-cookies-4pec" },
+    { name: "Chocolate Chip Cookies (6pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/IMG-2487_600x.png?v=1767809955", old: "399", price: "239", url: "https://www.crusantcookies.com/products/chill-time-with-cookies" },
+    { name: "Chocolate Chip Cookies (8pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/IMG-2488_600x.png?v=1767810219", old: "799", price: "399", url: "https://www.crusantcookies.com/products/chocolate-chip-cookies-8pecs" },
+    { name: "Chocolate Walnut Brownie (6pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/GourmetBrownieswithWalnutDelight_600x.png?v=1761392666", old: "799", price: "399", url: "https://www.crusantcookies.com/products/chocolate-walnut-brownie-4pcs" },
+    { name: "Classic Chocolate Brownie (6pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/ChatGPT_Image_Oct_28_2025_08_18_46_AM_600x.png?v=1761619756", old: "799", price: "389", url: "https://www.crusantcookies.com/products/classic-chocolate-brownie-4pcs" },
+    { name: "Double Chocolate Brownies (6pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/IMG-3774_600x.png?v=1770731590", old: "799", price: "399", url: "https://www.crusantcookies.com/products/double-chocolate-brownies-6pcs" },
+    { name: "Double Chocolate Chip Cookies (6pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/ChatGPT_Image_Jul_22_2025_07_52_13_AM_600x.png?v=1757380984", old: "399", price: "239", url: "https://www.crusantcookies.com/products/double-chocolate-chip-cookies" },
+    { name: "Double Chocolate Cookies (8pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/ChatGPTImageJul22_2025_07_49_19AM_600x.png?v=1753150841", old: "799", price: "399", url: "https://www.crusantcookies.com/products/double-chocolate-cookies-8pecs" },
+    { name: "Nutella Brownies (6pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/IMG-3774_600x.png?v=1770731590", old: "799", price: "399", url: "https://www.crusantcookies.com/products/nutella-brownies-6pcs" },
+    { name: "Oreo Cookies (6pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/Delicious_Crusan_Cookies_Close-up_Shot_600x.png?v=1753152756", old: "399", price: "239", url: "https://www.crusantcookies.com/products/oreo-cookies" },
+    { name: "Oreo Cookies (8pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/Delicious_Oreo_and_Chocolate_Chunk_Cookies_600x.png?v=1753409347", old: "799", price: "399", url: "https://www.crusantcookies.com/products/oreo-cookies-8pec" },
+    { name: "Red Velvet Cookies (6pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/ChatGPT_Image_Jul_22_2025_08_44_20_AM_600x.png?v=1753154170", old: "399", price: "239", url: "https://www.crusantcookies.com/products/chocolate-cookies" },
+    { name: "Red Velvet Cookies (8pcs)", img: "https://www.crusantcookies.com/cdn/shop/files/ChatGPT_Image_Jul_24_2025_10_03_28_PM_600x.png?v=1753375211", old: "799", price: "399", url: "https://www.crusantcookies.com/products/red-velvet-cookies-8pecs" },
+  ];
+
+  const grid = document.getElementById('productsGrid');
+  products.forEach(p => {
+    grid.innerHTML += `
+      <div class="product-card">
+        <span class="sale-badge">SALE</span>
+        <a href="${p.url}" target="_blank">
+          <img class="product-img" src="${p.img}" alt="${p.name}" loading="lazy">
+        </a>
+        <div class="product-info">
+          <a href="${p.url}" target="_blank" style="text-decoration:none">
+            <div class="product-name">${p.name}</div>
+          </a>
+          <div class="stars">⭐⭐⭐⭐⭐ (5)</div>
+          <div class="pricing">
+            <span class="price-old">Rs. ${p.old}.00</span>
+            <span class="price-new">From Rs. ${p.price}.00</span>
+          </div>
+          <button class="add-btn" onclick="window.open('${p.url}','_blank')">ADD TO CART</button>
+        </div>
+      </div>`;
+  });
+
+  // Slider
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+
+  function goSlide(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  setInterval(() => goSlide((current + 1) % slides.length), 5000);
+</script>
+</body>
+</html>
